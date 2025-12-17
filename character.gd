@@ -1,0 +1,78 @@
+extends Node2D
+
+class_name Character
+
+signal hit(damage, flinch)
+
+@export var health = 100
+@export var readiness = 100
+@export var action = "idle"
+@export var stance = "neutral"
+@export var speed = 3.0
+
+@onready var alert_panel: Panel = $AlertPanel
+@onready var timed_panel: PackedScene = preload("res://timed_alert.tscn")
+
+var wind_up = false
+var counter
+
+func _process(delta: float) -> void:
+	_regenerate_readiness(delta)
+	
+	#  do something
+	if readiness == 100:
+		act()
+		if counter == true:
+			counter = false
+			wind_up = false
+
+func _regenerate_readiness(delta):
+	readiness += speed * delta
+	readiness = clamp(readiness, 0, 100)
+
+func act():
+	match action:
+		"attack":
+			if !wind_up:
+				readiness -= 5
+				wind_up = true
+				show_alert("attacking")
+			else:
+				hit.emit(10, 5)
+				readiness -= 5
+				wind_up = false
+				action = "idle"
+				alert_panel.hide()
+				if counter:
+					show_brief_alert("countered")
+		"defend":
+			stance = "defensive"
+			action = "idle"
+			show_brief_alert("block")
+			# cancel wind up if blocked while attacking, also hide alert
+			wind_up = false
+			alert_panel.hide()
+
+func damaged(damage, flinch):
+	if stance == "defensive":
+		damage /= 2
+		#flinch /= 2
+		stance = "neutral"
+		wind_up = true
+		counter = true
+		show_brief_alert("blocked")
+	else:
+		show_brief_alert("hit")
+	health -= damage
+	readiness -= flinch
+	
+
+func show_alert(text):
+	alert_panel.get_child(0).text = text
+	alert_panel.show()
+
+func show_brief_alert(text):
+	var panel = timed_panel.instantiate()
+	add_child(panel)
+	panel.global_position = alert_panel.global_position
+	panel.show_alert(text)

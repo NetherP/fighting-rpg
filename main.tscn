@@ -1,0 +1,93 @@
+[gd_scene load_steps=4 format=3 uid="uid://cg321h317m04d"]
+
+[ext_resource type="Script" uid="uid://d2n1euoitdfsy" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://j0u25t2vv8kh" path="res://character.tscn" id="2_0xm2m"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ig7tw"]
+font_size = 32
+
+[node name="Main" type="Node" node_paths=PackedStringArray("player", "enemy")]
+script = ExtResource("1_ig7tw")
+player = NodePath("Player")
+enemy = NodePath("Enemy")
+
+[node name="PlayerStat" type="Label" parent="."]
+offset_left = 37.0
+offset_top = 11.0
+offset_right = 337.0
+offset_bottom = 34.0
+text = "Health: 0"
+
+[node name="EnemyStat" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -314.0
+offset_top = 11.0
+offset_right = -14.0
+offset_bottom = 34.0
+grow_horizontal = 0
+text = "Health: 0"
+
+[node name="GameOver" type="CanvasLayer" parent="."]
+process_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="GameOver"]
+offset_left = -32.0
+offset_top = -27.0
+offset_right = 1184.0
+offset_bottom = 685.0
+color = Color(0, 0, 0, 0.49411765)
+
+[node name="Message" type="Label" parent="GameOver/ColorRect"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Game Over"
+label_settings = SubResource("LabelSettings_ig7tw")
+
+[node name="RestartButton" type="Button" parent="GameOver/ColorRect"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -44.0
+offset_top = -160.0
+offset_right = 48.0
+offset_bottom = -118.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Restart"
+
+[node name="Player" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(156, 321)
+speed = 6.0
+
+[node name="Enemy" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(876, 319)
+speed = 9.0
+
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+offset_left = 753.0
+offset_top = 155.0
+offset_right = 1050.0
+offset_bottom = 442.0
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="GameOver/ColorRect/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="hit" from="Player" to="." method="_on_player_hit"]
+[connection signal="hit" from="Enemy" to="." method="_on_enemy_hit"]
