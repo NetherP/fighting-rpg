@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://j0u25t2vv8kh"]
+[gd_scene load_steps=3 format=3 uid="uid://j0u25t2vv8kh"]
 
 [ext_resource type="Script" uid="uid://7rgixdbecbnn" path="res://character.gd" id="1_glpr6"]
+[ext_resource type="Texture2D" uid="uid://b3hqcr1jc4f66" path="res://assets/unsorted/npc/ACE 1.png" id="2_pjt0s"]
 
 [node name="Character" type="Node2D"]
 script = ExtResource("1_glpr6")
@@ -35,3 +36,7 @@ grow_vertical = 2
 text = "Attacking"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.155, 0.155)
+texture = ExtResource("2_pjt0s")

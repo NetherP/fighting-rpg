@@ -9,12 +9,20 @@ signal hit(damage, flinch)
 @export var action = "idle"
 @export var stance = "neutral"
 @export var speed = 3.0
+@export var sprite_path = ""
 
 @onready var alert_panel: Panel = $AlertPanel
 @onready var timed_panel: PackedScene = preload("res://timed_alert.tscn")
+@onready var sprite_2d: Sprite2D = $Sprite2D
 
 var wind_up = false
 var counter
+
+func _ready() -> void:
+	if sprite_path:
+		var image = Image.load_from_file(sprite_path)
+		var texture = ImageTexture.create_from_image(image)
+		sprite_2d.texture = texture
 
 func _process(delta: float) -> void:
 	_regenerate_readiness(delta)
@@ -62,7 +70,7 @@ func damaged(damage, flinch):
 		counter = true
 		show_brief_alert("blocked")
 	else:
-		show_brief_alert("hit")
+		animate_hit()
 	health -= damage
 	readiness -= flinch
 	
@@ -76,3 +84,10 @@ func show_brief_alert(text):
 	add_child(panel)
 	panel.global_position = alert_panel.global_position
 	panel.show_alert(text)
+
+func animate_hit():
+	var tween = create_tween()
+	tween.tween_property(sprite_2d, "modulate", Color.RED, 0.1)
+	tween.tween_property(sprite_2d, "modulate", Color.WHITE, 0.1)
+	tween.tween_property(sprite_2d, "rotation", deg_to_rad(5), 0.05)
+	tween.tween_property(sprite_2d, "rotation", deg_to_rad(-5), 0.05)

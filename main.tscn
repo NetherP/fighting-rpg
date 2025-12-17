@@ -75,10 +75,12 @@ text = "Restart"
 [node name="Player" parent="." instance=ExtResource("2_0xm2m")]
 position = Vector2(156, 321)
 speed = 6.0
+sprite_path = "res://assets/unsorted/npc/ACE 1.png"
 
 [node name="Enemy" parent="." instance=ExtResource("2_0xm2m")]
 position = Vector2(876, 319)
 speed = 9.0
+sprite_path = "res://assets/unsorted/npc/SCOURER 4.png"
 
 [node name="ColorRect" type="ColorRect" parent="."]
 visible = false
