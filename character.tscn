@@ -6,6 +6,10 @@
 [node name="Character" type="Node2D"]
 script = ExtResource("1_glpr6")
 
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.155, 0.155)
+texture = ExtResource("2_pjt0s")
+
 [node name="AlertPanel" type="Panel" parent="."]
 visible = false
 anchors_preset = 8
@@ -36,7 +40,3 @@ grow_vertical = 2
 text = "Attacking"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
-scale = Vector2(0.155, 0.155)
-texture = ExtResource("2_pjt0s")

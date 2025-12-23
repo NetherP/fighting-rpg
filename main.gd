@@ -3,15 +3,24 @@ extends Node
 @export var player: Character
 @export var enemy: Character
 
+@onready var player_stat: Label = $HUD/PlayerStat
+@onready var enemy_stat: Label = $HUD/EnemyStat
+@onready var player_panel: Control = $HUD/PlayerPanel
+@onready var enemy_panel: Control = $HUD/EnemyPanel
+
+var player_max_health
+
 const SPEED = 10.0
 
 func _ready() -> void:
 	$GameOver.hide()
+	player_max_health = player.health
 
 func _process(delta: float) -> void:
 	# update stat
-	_update_hud($PlayerStat, player)
-	_update_hud($EnemyStat, enemy)
+	_update_hud(player_stat, player_panel, player)
+	_update_hud(enemy_stat, enemy_panel, enemy)
+
 	
 	# Check game over
 	if player.health <= 0 or enemy.health <= 0:
@@ -33,11 +42,20 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("defend"):
 		player.action = "defend"
 
-func _update_hud(label: Label, actor):
-	label.text = "Health: " + str(int(actor.health)) + "\n"
-	label.text += "Readiness: " + str(int(actor.readiness)) + "\n"
+func _update_hud(label: Label, panel, actor):
+	#label.text = "Health: " + str(int(actor.health)) + "\n"
+	#label.text += "Readiness: " + str(int(actor.readiness)) + "\n"
+	label.text = "\n\n"
 	label.text += "buffered action: " + str(actor.action) + "\n"
 	label.text += "Stance: " + str(actor.stance)
+	
+	# testing using progressbar
+	var healthBar = panel.get_child(0)
+	var actionBar = panel.get_child(1)
+	healthBar.value = actor.health * 100 / player_max_health 
+	actionBar.value = actor.readiness
+	
+
 
 
 #func _check_action(actor, acted):
