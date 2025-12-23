@@ -3,10 +3,15 @@ extends Node2D
 class_name Character
 
 signal hit(damage, flinch)
+#signal action_changed(value)
+
 
 @export var health = 100
 @export var readiness = 100
-@export var action = "idle"
+@export var action := "idle":
+	set(value):
+		action = value
+		alert_panel.hide()
 @export var stance = "neutral"
 @export var speed = 3.0
 @export var sprite_path = ""
@@ -33,6 +38,8 @@ func _process(delta: float) -> void:
 		if counter == true:
 			counter = false
 			wind_up = false
+	
+	# clean up sticky alert because of a stun
 
 func _regenerate_readiness(delta):
 	readiness += speed * delta
