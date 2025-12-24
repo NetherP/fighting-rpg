@@ -134,6 +134,7 @@ sprite_path = "res://assets/unsorted/npc/ACE 1.png"
 position = Vector2(876, 319)
 speed = 9.0
 sprite_path = "res://assets/unsorted/npc/SCOURER 4.png"
+location = "right"
 
 [node name="ColorRect" type="ColorRect" parent="."]
 visible = false

@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://j0u25t2vv8kh"]
+[gd_scene load_steps=9 format=3 uid="uid://j0u25t2vv8kh"]
 
 [ext_resource type="Script" uid="uid://7rgixdbecbnn" path="res://character.gd" id="1_glpr6"]
 [ext_resource type="Texture2D" uid="uid://b3hqcr1jc4f66" path="res://assets/unsorted/npc/ACE 1.png" id="2_pjt0s"]
@@ -58,17 +58,52 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(0.0859375, 0.0859375)]
 }
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CharacterSprite:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_wa5vi"]
+resource_name = "attack"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CharacterSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-154.99998, -116.99999), Vector2(589.99994, 67.99999), Vector2(0, 0)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_0qfo5"]
 _data = {
 &"RESET": SubResource("Animation_px5sl"),
+&"attack": SubResource("Animation_wa5vi"),
 &"shield_block_hit": SubResource("Animation_wfnr8")
 }
+
+[sub_resource type="Curve2D" id="Curve2D_wa5vi"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -1, -1, 0, 0, 0, 0, -77, -11, 0, 0, 0, 0, -121, -31, 0, 0, 0, 0, -154, -68, 0, 0, 0, 0, -174, -107)
+}
+point_count = 5
 
 [node name="Character" type="Node2D"]
 script = ExtResource("1_glpr6")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="CharacterSprite" type="Sprite2D" parent="."]
 scale = Vector2(0.155, 0.155)
 texture = ExtResource("2_pjt0s")
 
@@ -112,3 +147,18 @@ texture = ExtResource("3_wa5vi")
 libraries = {
 &"": SubResource("AnimationLibrary_0qfo5")
 }
+
+[node name="AttackMarker" type="Marker2D" parent="."]
+position = Vector2(679, 0)
+
+[node name="WindupMarker" type="Marker2D" parent="."]
+position = Vector2(-212, -166)
+
+[node name="WindupPath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_wa5vi")
+
+[node name="WindupPathFollow" type="PathFollow2D" parent="WindupPath"]
+position = Vector2(-1, -1)
+rotation = -3.0107653
+
+[connection signal="stop_movement" from="." to="." method="stop_moving"]
