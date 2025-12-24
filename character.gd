@@ -154,6 +154,7 @@ func animate_attack():
 
 
 # helper function for attack animation
+# maybe delete this or refacttor from animation_windup()
 func start_moving(target: Vector2, speed):
 	moving = true
 	print("direction at: ", (target - character_sprite.position).normalized())
