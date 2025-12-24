@@ -11,14 +11,21 @@ signal hit(damage, flinch)
 @export var action := "idle":
 	set(value):
 		action = value
+		# this is to clear attacking alert
 		alert_panel.hide()
-@export var stance = "neutral"
+@export var stance := "neutral":
+	set(value):
+		if stance == "defensive":
+			shield.hide()
+		stance = value
 @export var speed = 3.0
 @export var sprite_path = ""
 
 @onready var alert_panel: Panel = $AlertPanel
 @onready var timed_panel: PackedScene = preload("res://timed_alert.tscn")
 @onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var shield: Sprite2D = $Shield
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 var wind_up = false
 var counter
@@ -39,7 +46,6 @@ func _process(delta: float) -> void:
 			counter = false
 			wind_up = false
 	
-	# clean up sticky alert because of a stun
 
 func _regenerate_readiness(delta):
 	readiness += speed * delta
@@ -49,6 +55,9 @@ func act():
 	match action:
 		"attack":
 			if !wind_up:
+				# clearing defend action:
+				stance = "neutral"
+				
 				readiness -= 5
 				wind_up = true
 				show_alert("attacking")
@@ -63,7 +72,8 @@ func act():
 		"defend":
 			stance = "defensive"
 			action = "idle"
-			show_brief_alert("block")
+			#show_brief_alert("block")
+			shield.show()
 			# cancel wind up if blocked while attacking, also hide alert
 			wind_up = false
 			alert_panel.hide()
@@ -75,7 +85,8 @@ func damaged(damage, flinch):
 		stance = "neutral"
 		wind_up = true
 		counter = true
-		show_brief_alert("blocked")
+		#show_brief_alert("blocked")
+		animate_blocked()
 	else:
 		animate_hit()
 	health -= damage
@@ -98,3 +109,9 @@ func animate_hit():
 	tween.tween_property(sprite_2d, "modulate", Color.WHITE, 0.1)
 	tween.tween_property(sprite_2d, "rotation", deg_to_rad(5), 0.05)
 	tween.tween_property(sprite_2d, "rotation", deg_to_rad(-5), 0.05)
+	
+func animate_blocked():
+	shield.show()
+	animation_player.play("shield_block_hit")
+	await animation_player.animation_finished
+	shield.hide()
