@@ -1,0 +1,36 @@
+[gd_scene load_steps=2 format=3 uid="uid://be5hysjoftvgo"]
+
+[ext_resource type="Script" uid="uid://boa8mxncw1rhn" path="res://HUD_panel.gd" id="1_case2"]
+
+[node name="PlayerPanel" type="Control" node_paths=PackedStringArray("character")]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 49.0
+offset_top = 5.0
+offset_right = 89.0
+offset_bottom = 45.0
+script = ExtResource("1_case2")
+character = NodePath("")
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+layout_mode = 0
+offset_right = 498.0
+offset_bottom = 27.0
+value = 40.0
+rounded = true
+
+[node name="ActionBar" type="ProgressBar" parent="."]
+layout_mode = 0
+offset_top = 28.0
+offset_right = 498.0
+offset_bottom = 55.0
+value = 40.0
+rounded = true
+
+[node name="Stat" type="Label" parent="."]
+layout_mode = 0
+offset_left = -12.0
+offset_top = 6.0
+offset_right = 288.0
+offset_bottom = 29.0
+text = "Health: 0"

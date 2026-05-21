@@ -1,7 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://cg321h317m04d"]
+[gd_scene load_steps=6 format=3 uid="uid://cg321h317m04d"]
 
 [ext_resource type="Script" uid="uid://d2n1euoitdfsy" path="res://main.gd" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://j0u25t2vv8kh" path="res://character.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://be5hysjoftvgo" path="res://character_panel.tscn" id="2_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://us1hahm1kjlm" path="res://assets/background/wartorn urban bg.png" id="2_h2yge"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ig7tw"]
 font_size = 32
@@ -13,49 +15,10 @@ enemy = NodePath("Enemy")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
-[node name="PlayerStat" type="Label" parent="HUD"]
-offset_left = 37.0
-offset_top = 11.0
-offset_right = 337.0
-offset_bottom = 34.0
-text = "Health: 0"
+[node name="PlayerPanel" parent="HUD" node_paths=PackedStringArray("character") instance=ExtResource("2_1bvp3")]
+character = NodePath("../../Player")
 
-[node name="EnemyStat" type="Label" parent="HUD"]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -314.0
-offset_top = 11.0
-offset_right = -14.0
-offset_bottom = 34.0
-grow_horizontal = 0
-text = "Health: 0"
-
-[node name="PlayerPanel" type="Control" parent="HUD"]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 49.0
-offset_top = 5.0
-offset_right = 89.0
-offset_bottom = 45.0
-
-[node name="HealthBar" type="ProgressBar" parent="HUD/PlayerPanel"]
-layout_mode = 0
-offset_right = 498.0
-offset_bottom = 27.0
-value = 40.0
-rounded = true
-
-[node name="ActionBar" type="ProgressBar" parent="HUD/PlayerPanel"]
-layout_mode = 0
-offset_top = 28.0
-offset_right = 498.0
-offset_bottom = 55.0
-value = 40.0
-rounded = true
-
-[node name="EnemyPanel" type="Control" parent="HUD"]
-layout_mode = 3
+[node name="EnemyPanel" parent="HUD" node_paths=PackedStringArray("character") instance=ExtResource("2_1bvp3")]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -64,23 +27,7 @@ offset_top = 7.0
 offset_right = -485.0
 offset_bottom = 47.0
 grow_horizontal = 0
-
-[node name="HealthBar" type="ProgressBar" parent="HUD/EnemyPanel"]
-layout_mode = 0
-offset_right = 498.0
-offset_bottom = 27.0
-value = 40.0
-rounded = true
-fill_mode = 1
-
-[node name="ActionBar" type="ProgressBar" parent="HUD/EnemyPanel"]
-layout_mode = 0
-offset_top = 28.0
-offset_right = 498.0
-offset_bottom = 55.0
-value = 40.0
-rounded = true
-fill_mode = 1
+character = NodePath("../../Enemy")
 
 [node name="GameOver" type="CanvasLayer" parent="."]
 process_mode = 2
@@ -136,13 +83,23 @@ speed = 9.0
 sprite_path = "res://assets/unsorted/npc/SCOURER 4.png"
 location = "right"
 
-[node name="ColorRect" type="ColorRect" parent="."]
-visible = false
-offset_left = 753.0
-offset_top = 155.0
-offset_right = 1050.0
-offset_bottom = 442.0
-color = Color(0, 0, 0, 1)
+[node name="BackgroundAnchor" type="Control" parent="."]
+z_index = -10
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="Sprite2D" parent="BackgroundAnchor"]
+texture = ExtResource("2_h2yge")
 
 [connection signal="pressed" from="GameOver/ColorRect/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="hit" from="Player" to="." method="_on_player_hit"]

@@ -3,26 +3,32 @@ extends Node2D
 class_name Character
 
 signal hit(damage, flinch)
-#signal action_changed(value)
+signal action_changed
 signal stop_movement
+signal health_changed()
 
 var moving := false
 var move_speed = 300
 var move_direction = Vector2(1, 1).normalized()
 
-
-@export var health = 100
+@export var max_health = 100
+@export var health = max_health:
+	set(value):
+		health = value
+		health_changed.emit()
 @export var readiness = 100
 @export var action := "idle":
 	set(value):
 		action = value
 		# this is to clear attacking alert
 		alert_panel.hide()
+		action_changed.emit()
 @export var stance := "neutral":
 	set(value):
 		if stance == "defensive":
 			shield.hide()
 		stance = value
+		action_changed.emit()
 @export var speed = 3.0
 @export var sprite_path = ""
 @export var location = "left"
