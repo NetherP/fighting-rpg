@@ -45,6 +45,8 @@ var move_direction = Vector2(1, 1).normalized()
 var wind_up = false
 var counter
 
+var current_move = null
+
 func _ready() -> void:
 	if sprite_path:
 		var image = Image.load_from_file(sprite_path)
@@ -57,6 +59,10 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_regenerate_readiness(delta)
+	
+	#testing move refactor
+	if current_move:
+		current_move.update(readiness)
 	
 	#  do something
 	if readiness == 100:
@@ -75,38 +81,21 @@ func _regenerate_readiness(delta):
 	readiness += speed * delta
 	readiness = clamp(readiness, 0, 100)
 
+func use_move(move: BaseMove):
+	if current_move:
+		if move.can_interrupt():
+			current_move.finish()
+	
+	current_move = move
+	current_move.owner = self
+	current_move.start()
+
 func act():
 	match action:
 		"attack":
-			if !wind_up:
-				# clearing defend action:
-				stance = "neutral"
-				
-				readiness -= 5
-				wind_up = true
-				#show_alert("attacking")
-				animate_windup()
-			else:
-				hit.emit(10, 5)
-				readiness -= 5
-				wind_up = false
-				stop_movement.emit()
-				animate_attack()
-				action = "idle"
-				alert_panel.hide()
-				if counter:
-					show_brief_alert("countered")
+			use_move(Attack.new())
 		"defend":
-			stance = "defensive"
-			action = "idle"
-			#show_brief_alert("block")
-			shield.show()
-			# cancel wind up if blocked while attacking, also hide alert
-			wind_up = false
-			stop_movement.emit()
-			# reset the character position
-			create_tween().tween_property(character_sprite, "position", Vector2.ZERO, 0.1)
-			alert_panel.hide()
+			use_move(Defend.new())
 
 func damaged(damage, flinch):
 	if stance == "defensive":
