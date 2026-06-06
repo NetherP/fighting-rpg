@@ -161,4 +161,5 @@ curve = SubResource("Curve2D_wa5vi")
 position = Vector2(-1, -1)
 rotation = -3.0107653
 
+[connection signal="action_ready" from="." to="." method="_on_action_ready"]
 [connection signal="stop_movement" from="." to="." method="stop_moving"]

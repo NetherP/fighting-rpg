@@ -6,6 +6,7 @@ signal hit(damage, flinch)
 signal action_changed
 signal stop_movement
 signal health_changed()
+signal action_ready
 
 var moving := false
 var move_speed = 300
@@ -16,7 +17,11 @@ var move_direction = Vector2(1, 1).normalized()
 	set(value):
 		health = value
 		health_changed.emit()
-@export var readiness = 100
+@export var readiness = 90:
+	set(value):
+		readiness = value
+		if value == 100:
+			action_ready.emit()
 @export var action := "idle":
 	set(value):
 		action = value
@@ -42,10 +47,10 @@ var move_direction = Vector2(1, 1).normalized()
 @onready var windup_marker: Marker2D = $WindupMarker
 @onready var windup_path_follow: PathFollow2D = $WindupPath/WindupPathFollow
 
-var wind_up = false
-var counter
+var counter = false
 
 var current_move = null
+var buffer_move = null
 
 func _ready() -> void:
 	if sprite_path:
@@ -60,16 +65,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_regenerate_readiness(delta)
 	
-	#testing move refactor
-	if current_move:
-		current_move.update(readiness)
-	
-	#  do something
-	if readiness == 100:
-		act()
-		if counter == true:
-			counter = false
-			wind_up = false
 	
 	# for movement animation
 	if moving:
@@ -82,27 +77,38 @@ func _regenerate_readiness(delta):
 	readiness = clamp(readiness, 0, 100)
 
 func use_move(move: BaseMove):
-	if current_move:
-		if move.can_interrupt():
-			current_move.finish()
-	
-	current_move = move
-	current_move.owner = self
-	current_move.start()
+	buffer_move = move
+	buffer_move.owner = self
+	# spaggeti as fuck, probably will cause problem in the future, CHECK THIS
+	if !current_move:
+		current_move = buffer_move
+		current_move.buffer()
+		buffer_move = null
+	elif current_move.can_interrupt():
+		current_move.finish()
+		current_move = buffer_move
+		current_move.buffer()
+		buffer_move = null
 
-func act():
-	match action:
-		"attack":
-			use_move(Attack.new())
-		"defend":
-			use_move(Defend.new())
+func _on_action_ready() -> void:
+	# spaggeti as fuck, probably will cause problem in the future, CHECK THIS
+	if !current_move:
+		if !buffer_move:
+			return
+		current_move = buffer_move
+		buffer_move = null
+	elif buffer_move:
+		if buffer_move.can_interrupt():
+			current_move.finish()
+			current_move = buffer_move
+			buffer_move = null
+	current_move.start()
 
 func damaged(damage, flinch):
 	if stance == "defensive":
 		damage /= 2
 		#flinch /= 2
 		stance = "neutral"
-		wind_up = true
 		counter = true
 		#show_brief_alert("blocked")
 		animate_blocked()
@@ -158,3 +164,7 @@ func start_moving(target: Vector2, speed):
 	
 func stop_moving():
 	moving = false
+
+func reset_character_position():
+	stop_movement.emit()
+	create_tween().tween_property(character_sprite, "position", Vector2.ZERO, 0.1)

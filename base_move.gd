@@ -3,6 +3,9 @@ extends Resource
 
 var owner
 
+func buffer():
+	pass
+
 func start():
 	pass
 
@@ -13,4 +16,4 @@ func finish():
 	pass
 
 func can_interrupt() -> bool:
-	return true
+	return false

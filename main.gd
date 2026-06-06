@@ -22,14 +22,16 @@ func _process(delta: float) -> void:
 		game_over(winner)
 	
 	# AI for enemy
-	if enemy.action == "idle":
-		enemy.action = "attack"
+	if !enemy.current_move:
+		enemy.use_move(Attack.new())
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("attack"):
+		player.use_move(Attack.new())
 		player.action = "attack"
 	if event.is_action_pressed("defend"):
+		player.use_move(Defend.new())
 		player.action = "defend"
 
 func _on_restart_button_pressed() -> void:
