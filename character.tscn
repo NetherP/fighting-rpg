@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3 uid="uid://j0u25t2vv8kh"]
 
-[ext_resource type="Script" uid="uid://7rgixdbecbnn" path="res://character.gd" id="1_glpr6"]
+[ext_resource type="Script" uid="uid://7rgixdbecbnn" path="res://script/character.gd" id="1_glpr6"]
 [ext_resource type="Texture2D" uid="uid://b3hqcr1jc4f66" path="res://assets/unsorted/npc/ACE 1.png" id="2_pjt0s"]
 [ext_resource type="Texture2D" uid="uid://daibl3waauxb8" path="res://assets/unsorted/shield.png" id="3_wa5vi"]
 

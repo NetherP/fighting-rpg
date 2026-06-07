@@ -75,33 +75,36 @@ func _process(delta: float) -> void:
 func _regenerate_readiness(delta):
 	readiness += speed * delta
 	readiness = clamp(readiness, 0, 100)
+	
+func _switch_to_buffer_move() -> bool:
+	if !buffer_move:
+		return false
+	
+	current_move = buffer_move
+	buffer_move = null
+	current_move.buffer()
+	return true
 
 func use_move(move: BaseMove):
 	buffer_move = move
 	buffer_move.owner = self
 	# spaggeti as fuck, probably will cause problem in the future, CHECK THIS
-	if !current_move:
-		current_move = buffer_move
-		current_move.buffer()
-		buffer_move = null
+	if !current_move:                 # if currently idle, slot the buffer move
+		_switch_to_buffer_move()
 	elif current_move.can_interrupt():
 		current_move.finish()
-		current_move = buffer_move
-		current_move.buffer()
-		buffer_move = null
+		_switch_to_buffer_move()
 
 func _on_action_ready() -> void:
 	# spaggeti as fuck, probably will cause problem in the future, CHECK THIS
 	if !current_move:
 		if !buffer_move:
 			return
-		current_move = buffer_move
-		buffer_move = null
+		_switch_to_buffer_move()
 	elif buffer_move:
 		if buffer_move.can_interrupt():
 			current_move.finish()
-			current_move = buffer_move
-			buffer_move = null
+			_switch_to_buffer_move()
 	current_move.start()
 
 func damaged(damage, flinch):

@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://b66mqtfbpjlpd"]
 
-[ext_resource type="Script" uid="uid://667ym0hclsgs" path="res://timed_panel.gd" id="1_4x44q"]
+[ext_resource type="Script" uid="uid://667ym0hclsgs" path="res://script/timed_panel.gd" id="1_4x44q"]
 
 [node name="TimedPanel" type="Panel"]
 offset_right = 191.0

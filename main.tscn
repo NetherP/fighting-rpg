@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://cg321h317m04d"]
 
-[ext_resource type="Script" uid="uid://d2n1euoitdfsy" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://d2n1euoitdfsy" path="res://script/main.gd" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://j0u25t2vv8kh" path="res://character.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://be5hysjoftvgo" path="res://character_panel.tscn" id="2_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://us1hahm1kjlm" path="res://assets/background/wartorn urban bg.png" id="2_h2yge"]
@@ -79,6 +79,7 @@ sprite_path = "res://assets/unsorted/npc/ACE 1.png"
 
 [node name="Enemy" parent="." instance=ExtResource("2_0xm2m")]
 position = Vector2(876, 319)
+speed = 9.0
 sprite_path = "res://assets/unsorted/npc/SCOURER 4.png"
 location = "right"
 

@@ -3,6 +3,10 @@ extends BaseMove
 class_name Attack
 
 var winded_up = false
+var ATTACK_DAMAGE = 10
+var READINESS_DAMAGE = 5
+var ATTACK_COST = 5
+var WINDUP_COST = 5
 
 func buffer():
 	owner.action = "attack"
@@ -14,13 +18,13 @@ func start():
 		winded_up = true
 	if !winded_up:
 		owner.animate_windup()
-		owner.readiness -= 5
+		owner.readiness -= WINDUP_COST
 		winded_up = true
 	else:
 		if owner.counter:
 			owner.show_brief_alert("countered")
-		owner.hit.emit(10, 5)
-		owner.readiness -= 5
+		owner.hit.emit(ATTACK_DAMAGE, READINESS_DAMAGE)
+		owner.readiness -= ATTACK_COST
 		owner.animate_attack()
 		finish()
 
@@ -29,4 +33,3 @@ func finish():
 	owner.alert_panel.hide()
 	owner.counter = false
 	owner.current_move = null
-	print("finish attack")

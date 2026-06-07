@@ -30,6 +30,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("attack"):
 		player.use_move(Attack.new())
 		player.action = "attack"
+	if event.is_action_pressed("Heavy Attack"):
+		player.use_move(HeavyAttack.new())
+		player.action = "Heavy Attack"
+	if event.is_action_pressed("Medium Attack"):
+		player.use_move(MediumAttack.new())
+		player.action = "Medium Attack"
+	if event.is_action_pressed("Light Attack"):
+		player.use_move(LightAttack.new())
+		player.action = "Light Attack"
 	if event.is_action_pressed("defend"):
 		player.use_move(Defend.new())
 		player.action = "defend"
