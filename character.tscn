@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://j0u25t2vv8kh"]
+[gd_scene format=3 uid="uid://j0u25t2vv8kh"]
 
 [ext_resource type="Script" uid="uid://7rgixdbecbnn" path="res://script/character.gd" id="1_glpr6"]
 [ext_resource type="Texture2D" uid="uid://b3hqcr1jc4f66" path="res://assets/unsorted/npc/ACE 1.png" id="2_pjt0s"]
@@ -100,14 +100,14 @@ _data = {
 }
 point_count = 5
 
-[node name="Character" type="Node2D"]
+[node name="Character" type="Node2D" unique_id=947652279]
 script = ExtResource("1_glpr6")
 
-[node name="CharacterSprite" type="Sprite2D" parent="."]
+[node name="CharacterSprite" type="Sprite2D" parent="." unique_id=1898074511]
 scale = Vector2(0.155, 0.155)
 texture = ExtResource("2_pjt0s")
 
-[node name="AlertPanel" type="Panel" parent="."]
+[node name="AlertPanel" type="Panel" parent="." unique_id=1907997315]
 visible = false
 anchors_preset = 8
 anchor_left = 0.5
@@ -121,7 +121,7 @@ offset_bottom = 31.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="AlertPanel"]
+[node name="Label" type="Label" parent="AlertPanel" unique_id=458776578]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -138,26 +138,24 @@ text = "Attacking"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Shield" type="Sprite2D" parent="."]
+[node name="Shield" type="Sprite2D" parent="." unique_id=2008873504]
 visible = false
 scale = Vector2(0.0859375, 0.0859375)
 texture = ExtResource("3_wa5vi")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_0qfo5")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=294613567]
+libraries/ = SubResource("AnimationLibrary_0qfo5")
 
-[node name="AttackMarker" type="Marker2D" parent="."]
+[node name="AttackMarker" type="Marker2D" parent="." unique_id=790170533]
 position = Vector2(679, 0)
 
-[node name="WindupMarker" type="Marker2D" parent="."]
+[node name="WindupMarker" type="Marker2D" parent="." unique_id=525038767]
 position = Vector2(-212, -166)
 
-[node name="WindupPath" type="Path2D" parent="."]
+[node name="WindupPath" type="Path2D" parent="." unique_id=305351501]
 curve = SubResource("Curve2D_wa5vi")
 
-[node name="WindupPathFollow" type="PathFollow2D" parent="WindupPath"]
+[node name="WindupPathFollow" type="PathFollow2D" parent="WindupPath" unique_id=631463709]
 position = Vector2(-1, -1)
 rotation = -3.0107653
 

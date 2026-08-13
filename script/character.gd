@@ -52,6 +52,21 @@ var counter = false
 var current_move = null
 var buffer_move = null
 
+
+
+# New architecture
+var pending_action: BaseMove = null #should be an enum of moves
+var current_attack: Attack = null
+var counter_window: bool = false
+
+enum CharacterState {
+	IDLE,
+	DEFENDING,
+	DODGING,
+	ATTACKING
+}
+var character_state: CharacterState = CharacterState.IDLE
+
 func _ready() -> void:
 	if sprite_path:
 		var image = Image.load_from_file(sprite_path)
@@ -86,26 +101,96 @@ func _switch_to_buffer_move() -> bool:
 	return true
 
 func use_move(move: BaseMove):
-	buffer_move = move
-	buffer_move.owner = self
-	# spaggeti as fuck, probably will cause problem in the future, CHECK THIS
-	if !current_move:                 # if currently idle, slot the buffer move
-		_switch_to_buffer_move()
-	elif current_move.can_interrupt():
-		current_move.finish()
-		_switch_to_buffer_move()
+	#buffer_move = move
+	#buffer_move.owner = self
+	## spaggeti as fuck, probably will cause problem in the future, CHECK THIS
+	#if !current_move:                 # if currently idle, slot the buffer move
+		#_switch_to_buffer_move()
+	#elif current_move.can_interrupt():
+		#current_move.finish()
+		#_switch_to_buffer_move()
+		
+	# new architecture
+	move.owner = self
+	pending_action = move	
 
 func _on_action_ready() -> void:
 	# spaggeti as fuck, probably will cause problem in the future, CHECK THIS
-	if !current_move:
-		if !buffer_move:
-			return
-		_switch_to_buffer_move()
-	elif buffer_move:
-		if buffer_move.can_interrupt():
-			current_move.finish()
-			_switch_to_buffer_move()
-	current_move.start()
+	#if !current_move:
+		#if !buffer_move:
+			#return
+		#_switch_to_buffer_move()
+	#elif buffer_move:
+		#if buffer_move.can_interrupt():
+			#current_move.finish()
+			#_switch_to_buffer_move()
+	#current_move.start()
+	
+	# trying new architecture
+	print("you can act now")
+	match character_state:
+		CharacterState.IDLE:
+			_act_on_idle()
+		CharacterState.DEFENDING:
+			_act_on_defending()
+		CharacterState.DODGING:
+			_act_on_dodging()
+		CharacterState.ATTACKING:
+			_act_on_attacking()
+	counter_window = false
+	
+func _act_on_idle():
+	if pending_action:
+		pending_action.execute()
+	pending_action = null
+		
+func _act_on_attacking():
+	if pending_action is Attack or !pending_action:
+		current_attack.hit()
+	else:
+		pending_action.execute()
+		pending_action = null
+			
+func _act_on_defending():
+	if pending_action is Attack:
+		if counter_window:
+			pending_action.execute_counter()
+		else:
+			pending_action.execute()
+		pending_action = null
+	else:
+		if pending_action:
+			pending_action.execute()
+		pending_action = null
+
+func _act_on_dodging():
+	if pending_action is Attack:
+		if counter_window:
+			pending_action.execute_counter()
+		else:
+			pending_action.execute()
+		pending_action = null
+	else:
+		if pending_action:
+			pending_action.execute()
+		pending_action = null
+
+func on_hit(damage, flinch):
+	match character_state:
+		CharacterState.DEFENDING:
+			damage /= 2
+			flinch /= 2
+			counter_window = true
+			animate_blocked()
+		CharacterState.DODGING:
+			damage = 0
+			flinch = 0
+			counter_window = true
+			#animate_missed()
+		_:
+			animate_hit()
+	health -= damage
+	readiness -= flinch
 
 func damaged(damage, flinch):
 	if stance == "defensive":

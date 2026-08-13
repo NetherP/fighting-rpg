@@ -55,8 +55,8 @@ func game_over(winner):
 
 
 func _on_player_hit(damage: Variant, flinch: Variant) -> void:
-	$Enemy.damaged(damage, flinch)
+	$Enemy.on_hit(damage, flinch)
 
 
 func _on_enemy_hit(damage: Variant, flinch: Variant) -> void:
-	$Player.damaged(damage, flinch)
+	$Player.on_hit(damage, flinch)
